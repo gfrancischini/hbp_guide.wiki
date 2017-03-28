@@ -26,5 +26,10 @@ Criar novo pedido do tipo VanSales e verificar:
 7. Verificar que quando o cliente não possuí pedidos anteriores o checkbox Previosly Ordered deve ser falso
 8. Possuí as seguintes actions: Search, View Promotions, Finalize Order, Cancel Order, Accept Suggestions, Print Pick List, Price Order
 9. Items marcados como free order devem ter o preço calculado = 0
+10. Ao finalizar o pedido com items taxaveis o usuario deverá visualizar a tela de edição de impostos\preço
+11. Ao finalizar o pedido com items com price override o usuario deverá visualizar a tela de edição de impostos\preço
+12. Após clicar em Print Pick list todas as acções de edição de pedido devem ficar bloqueadar. Ao tenta realizar qualquer ação deverá ser mostrado um dialog para Cancelar a invoice. Ao clicar em Yes deverá ser mostrado as reasons para cancelar a invoice. (adicionar ou remover itens, suggest order, free order, calculadora)
+
+
 
 
