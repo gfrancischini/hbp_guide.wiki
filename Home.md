@@ -16,7 +16,7 @@ Criar novo pedido do tipo VanSales e verificar:
 5. As colunas  OnHand, Order, BuildTo possuem o valor formatado em CS/EA
 6. As colunas OnHand e Build To possuem um switch de troca rapida de unidade de CS/EA
 7. Possuí as seguintes actions: Search, Finalize Order, Cancel Order, Price Order
-8. Existe um checkbox Qty > 0 e outro Previoulsy Ordered alem do botão para limpar o filtro
+8. Existe um checkbox Include Today and Feature e outro Previoulsy Ordered além do botão para limpar o filtro
 
 ### Tab : My Order
 1. que a tabela My Order possuí as seguintes colunas: **Products, Truck, Suggest, Free, Sell**
@@ -34,5 +34,7 @@ Criar novo pedido do tipo VanSales e verificar:
 13. Após clicar em Print Pick list todas as acções de edição de pedido devem ficar bloqueadar. Ao tenta realizar qualquer ação deverá ser mostrado um dialog para Cancelar a invoice. Ao clicar em Yes deverá ser mostrado as reasons para cancelar a invoice. (adicionar ou remover itens, suggest order, free order, calculadora)
 
 
-
+### Tab : Order Detail
+1. Possuí as actions: Finalize, Cancel Order, Edit, Price Order
+1. Quando está finalizado possuí as actions: Copy Sales Order, Void Order, Print e Share By Email
 
