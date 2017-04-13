@@ -6,7 +6,7 @@ A distribuição de email poderá ser configurada para adicionar novos tipos de 
 # Como cadastrar um novo tipo de email
 Um novo tipo de email poderá ser cadastrado utilizando a csEmailDistrubitionType. Vamos utilizar como exemplo o cadastro de um novo tipo de email para Pedido.
 
-.1 Cadastrar na csEmailDistributionType os seguintes valores:
+Primeiro devemos cadastrar na csEmailDistributionType os seguintes valores:
 cdEmailDistributionType = [CODIGO_DO_TIPO_DA_DISTRIBUICAO]
 ,nmEmailDistributionType = [NOME_DO_TIPO_DA_DISTRIBUICAO]
 	,idObjectType = "SLORD" // Tipo do objeto que é tratado por essa distribuição
@@ -38,4 +38,23 @@ idObjectSubType pode ser null, isso significa que nenhum subtype existe ou foi e
 Saída: Deverá retornar o idObjectType, idObject1 e idObject2 dos objetos que devem ser gerados o email
 
 
+Como funciona a dsQueryRecipientObjectId
+Entrada: idEmailDistributionType, idObjectType e idObjectSubType,  idRecipientObjectType
+A coluna idRecipiendObjectType guarda qual o idObjectType que sera usado como id da entidade que possui o endereço de email.
+Ex. Se vamos enviar um pedido para o Customer o idRecipiendObjectType será igual a "ACCT". Neste caso a procedure deverá retornar o idAccount da slOrder (select idAccount  as idRecipientObject1 from slOrder)
+Ex2. Se vamos enviar um pedido para o usuario que fez o Pedido o idRecipiendObjectType será igual a "USR". Neste caso a procedure deverá retornar o idUser da slOrder (select idUser as idRecipientObject1 from slOrder)
 
+Saida: idRecipientObject1, idRecipientObject2. Esse dados serão utilizados como parametros de entrada da procedure que retorna o(s) endereços de email
+
+# Como cadastrar um novo tipo de email recipient
+
+Para cadastrar um novo tipo de email recipient devemos inserir uma nova linha na csEmailDistributionRecipientType
+
+dsQueryEmail
+A dsQuery email deverá retornar o email da entidade cadastrada como idObjectType
+
+
+Entrada: idEmailDistributionRecipientType, idRecipientObject1, idRecipientObject2
+
+Saida: endereço de email da entidade
+Ex: USR -> select dsEmail as vlEmail where idUser = @idRecipientObject1
