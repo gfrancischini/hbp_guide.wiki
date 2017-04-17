@@ -1,9 +1,22 @@
-O seguinde modelo de dados descreve o sistema de distribuição de email
-
-A distribuição de email poderá ser configurada para adicionar novos tipos de objetos suportados pelo distribuidor apenas utilizando configurações e procedures.
+A distribuição de email será utilizada para configurar o envio de email automaticos para determinados tipos de objetos do mSeries.
 
 
-# Como cadastrar um novo tipo de email
+# Portal 
+
+A seguinte tela será utilizada no portal para possibilitar a configuração das regras de envio de email
+
+<TELA>
+
+# Modelo de Dados
+O seguinte modelo de dados descreve o sistema de distribuição de email
+
+[http://dbdesigner.net/designer/schema/83470](http://dbdesigner.net/designer/schema/83470)
+
+O objetivo com esse modelo de dados é que a distribuição de email poderá ser configurada para adicionar novos tipos de objetos suportados pelo distribuidor apenas utilizando configurações (dml) e procedures. Não será necessário modificar o job c# diminuindo o tempo necessário que o configurador necessita.
+
+
+
+## Como cadastrar um novo tipo de email
 Um novo tipo de email poderá ser cadastrado utilizando a csEmailDistrubitionType. Vamos utilizar como exemplo o cadastro de um novo tipo de email para Pedido.
 
 Primeiro devemos cadastrar na csEmailDistributionType os seguintes valores:
@@ -51,7 +64,7 @@ Ex2. Se vamos enviar um pedido para o usuario que fez o Pedido o idRecipiendObje
 
 **Saida:** idRecipientObject1, idRecipientObject2. Esse dados serão utilizados como parametros de entrada da procedure que retorna o(s) endereços de email
 
-# Como cadastrar um novo tipo de email recipient
+## Como cadastrar um novo tipo de email recipient
 
 Para cadastrar um novo tipo de email recipient devemos inserir uma nova linha na csEmailDistributionRecipientType
 
