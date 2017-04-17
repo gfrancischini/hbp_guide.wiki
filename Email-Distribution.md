@@ -79,6 +79,15 @@ A procedure dsQueryRecipientObjectId deverá retornar o id da entidade que possu
 Ex. Se vamos enviar um pedido para o Customer o idRecipiendObjectType será igual a "ACCT". Neste caso a procedure deverá retornar o idAccount da slOrder (select idAccount  as idRecipientObject1 from slOrder)
 Ex2. Se vamos enviar um pedido para o usuario que fez o Pedido o idRecipiendObjectType será igual a "USR". Neste caso a procedure deverá retornar o idUser da slOrder (select idUser as idRecipientObject1 from slOrder)
 
+```sql
+if idObjectType = 'USR'
+begin
+select idUser as idRecipientObject1 from slOrder
+end
+else if idobjectType = 'ACCT'
+select idAccount  as idRecipientObject1 from slOrder
+```
+
 **Saida:** 
 1. **idRecipientObject1** -> id da entidade que possuí o endereço de email
 1. **idRecipientObject2** -> id 2 da entidade que possuí o endereço de email
