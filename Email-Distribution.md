@@ -90,19 +90,28 @@ Os dados de saida serão utilizados como parametros de entrada da procedure que 
 Para cadastrar um novo tipo de email recipient devemos inserir uma nova linha na csEmailDistributionRecipientType
 
 ### Como funciona a dsQueryEmail
-A dsQuery email deverá retornar o email da entidade cadastrada como idObjectType
+A dsQueryEmail email deverá retornar o endereço de email da entidade cadastrada como idObjectType.
 
-**Entrada:** idEmailDistributionRecipientType, idRecipientObject1, idRecipientObject2
+**Entrada:**
+idEmailDistributionRecipientType -> id da distribuição de destinarios
+idObjetType -> Tipo do objeto que deverá ser retornado o email
+idRecipientObject1 -> id do objeto que deverá ter o endereço de email retornado
+idRecipientObject2 -> id 2 do objeto que deverá ter o endereço de email retornado
 
 **Saida:** endereço de email da entidade
+1. **vlEmail** -> endereço de email 
+
 Ex: USR -> select dsEmail as vlEmail where idUser = @idRecipientObject1
 
 
 
-### csEmailDistribution
+## csEmailDistribution
 
 idObjectType -> Tipo de objeto que será enviado o email
 idObjectSubType -> Subtipo do objeto que será enviado o email. Se null o subtipo é todos
 flAddTemplatAsBody -> O template de conteudo gerado será enviado no corpo do email
 flAddTemplateAsAttachment -> O template de conteudo gerado será enviado como anexo
 flOneEmailPerVisit -> Todas as atividades da visita que possuem envio de email serão enviadas em um unico email
+
+## csEmailDistributionRecipient
+vlFixedRecipient -> endereço de email fixo quando distribution type = null?
