@@ -35,3 +35,15 @@ Apagar logs
 ```sql
 truncate table cmException
 ```
+
+Quick Fix
+```sql
+begin transaction
+
+update v_cmconfigurationparameter
+set vlConfigurationParameter = REPLACE ( vlConfigurationParameter , '\\SHR-RPFIT02\INTEGRATIONFILES\MASSCASH' , '\\BR-SRVVMDB-01\SpringWireless\Project\Shared\MASSCASH3\SB' ) 
+,dtLastModified = GETDATE()
+where vlConfigurationParameter  like '%\\SHR-RPFIT02\INTEGRATIONFILES\MASSCASH%'
+
+--commit transaction
+```
